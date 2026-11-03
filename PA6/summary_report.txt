@@ -1,0 +1,8 @@
+Lake Arthur Water-Quality Summary Report
+========================================
+Measurement column: pH(units)
+Count (valid measurements): 22078
+Mean: -421.27
+Minimum: -1310.72
+Maximum: 19.64
+Standard deviation (population): 618.56
