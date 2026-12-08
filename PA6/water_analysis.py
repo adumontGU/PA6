@@ -6,7 +6,8 @@
 #
 # Description: Lake Arthur water-quality data processor. Reads sensor data
 # from LakeArthur.csv, asks the user which numeric measurement column to
-# analyze, skips missing (blank) measurements, calculates summary statistics
+# analyze, skips missing measurements (blank entries and the broken
+# sensor's placeholder error codes), calculates summary statistics
 # (count, mean, min, max, population standard deviation), and writes the
 # results to summary_report.txt.
 #
@@ -21,6 +22,10 @@ import os
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_FILENAME = os.path.join(SCRIPT_DIR, "LakeArthur.csv")
 REPORT_FILENAME = os.path.join(SCRIPT_DIR, "summary_report.txt")
+
+# placeholder error codes the broken sensor wrote in place of real
+# measurements (-1310.72 in most columns, -131.072 in the COND column)
+ERROR_CODES = [-1310.72, -131.072]
 
 
 def read_sensor_data(filename):
@@ -106,7 +111,8 @@ def extract_numeric_values(rows, column_index):
 
     Returns:
         list: the column's values converted to floats, with missing
-            (blank) and invalid (non-numeric) entries left out
+            (blank), invalid (non-numeric), and placeholder error-code
+            entries left out
     """
     values = []
 
@@ -115,7 +121,10 @@ def extract_numeric_values(rows, column_index):
         # missing measurements are stored as blank entries in the file
         if entry != "":
             try:
-                values.append(float(entry))
+                value = float(entry)
+                # skip the broken sensor's placeholder error codes
+                if value not in ERROR_CODES:
+                    values.append(value)
             except ValueError:
                 pass  # skip any invalid (non-numeric) measurement
 

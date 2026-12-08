@@ -69,6 +69,13 @@ def test_extract_numeric_values_skips_invalid():
     assert np.allclose(extract_numeric_values(rows, 1), [5.0, 7.0])
 
 
+def test_extract_numeric_values_skips_error_codes():
+    """Tests that the broken sensor's placeholder error codes are skipped."""
+    rows = [["d1", "8.5"], ["d2", "-1310.72"], ["d3", "-131.072"],
+            ["d4", "9.0"]]
+    assert np.allclose(extract_numeric_values(rows, 1), [8.5, 9.0])
+
+
 def test_extract_numeric_values_all_missing():
     """Tests that a column with no valid values gives an empty list."""
     rows = [["d1", ""], ["d2", ""]]
